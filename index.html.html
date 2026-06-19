@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your AI in TA & HR Resource Pack</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --ink:#1a1714; --paper:#f5f0e8; --paper2:#ede8dc; --cream:#e8e0cc;
+    --rule:#c8bfa8; --accent:#c84b2f; --accent2:#2f6eb0; --accent3:#2a7a4b;
+    --gold:#b8860b; --purple:#6b4bcc; --muted:#7a7060; --white:#faf7f2;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:'DM Sans',sans-serif; font-size:14px; line-height:1.75; }
+
+  /* MASTHEAD */
+  .masthead { background:var(--ink); color:var(--white); padding:52px 64px 40px; border-bottom:4px solid var(--accent); }
+  .eyebrow { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .masthead h1 { font-family:'Fraunces',serif; font-size:36px; font-weight:700; line-height:1.15; margin-bottom:10px; }
+  .masthead-sub { font-size:14px; color:rgba(250,247,242,0.55); max-width:600px; margin-bottom:28px; }
+  .note-band { background:var(--accent); color:var(--white); padding:12px 64px; font-size:13px; line-height:1.6; }
+
+  /* NAV */
+  .nav { background:var(--paper2); border-bottom:1px solid var(--rule); padding:14px 64px; display:flex; flex-wrap:wrap; gap:6px 20px; }
+  .nav a { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent2); text-decoration:none; }
+  .nav a:hover { text-decoration:underline; }
+
+  /* BODY */
+  .body { padding:0 64px 64px; max-width:1100px; }
+
+  /* SECTION HEADERS */
+  .section { margin-top:52px; }
+  .section-header { display:flex; align-items:baseline; gap:16px; margin-bottom:24px; border-bottom:2px solid var(--ink); padding-bottom:8px; }
+  .section-tag { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; background:var(--ink); color:var(--white); padding:3px 8px; white-space:nowrap; }
+  .section-title { font-family:'Fraunces',serif; font-size:22px; font-weight:700; }
+  .section-count { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); margin-left:auto; }
+
+  /* RESOURCE CARDS */
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px; }
+  .cards.three { grid-template-columns:1fr 1fr 1fr; }
+  .card { background:var(--white); border:1px solid var(--rule); border-top:4px solid var(--accent2); padding:18px 20px; border-radius:0 0 6px 6px; }
+  .card.red { border-top-color:var(--accent); }
+  .card.green { border-top-color:var(--accent3); }
+  .card.gold { border-top-color:var(--gold); }
+  .card.purple { border-top-color:var(--purple); }
+  .card.ink { border-top-color:var(--ink); }
+
+  .card-best { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent2); margin-bottom:5px; }
+  .card.red .card-best { color:var(--accent); }
+  .card.green .card-best { color:var(--accent3); }
+  .card.gold .card-best { color:var(--gold); }
+  .card.purple .card-best { color:var(--purple); }
+
+  .card-name { font-family:'Fraunces',serif; font-size:16px; font-weight:700; margin-bottom:6px; line-height:1.2; }
+  .card-desc { font-size:13px; color:var(--muted); line-height:1.6; margin-bottom:10px; }
+  .card-meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .badge { display:inline-block; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:1px; text-transform:uppercase; padding:2px 8px; border-radius:2px; }
+  .badge-free { background:#e4f4ea; color:var(--accent3); }
+  .badge-trial { background:#fff8e4; color:var(--gold); }
+  .badge-paid { background:#f0ecff; color:var(--purple); }
+  .badge-freemium { background:#e4eeff; color:var(--accent2); }
+  .card-link { font-family:'DM Mono',monospace; font-size:10px; color:var(--accent2); text-decoration:none; word-break:break-all; }
+  .card-link:hover { text-decoration:underline; }
+
+  /* PEOPLE CARDS */
+  .person-cards { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:8px; }
+  .person-card { background:var(--white); border:1px solid var(--rule); padding:18px 20px; border-radius:4px; }
+  .person-tag { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .person-name { font-family:'Fraunces',serif; font-size:15px; font-weight:700; margin-bottom:4px; }
+  .person-role { font-size:12px; color:var(--muted); margin-bottom:8px; line-height:1.4; }
+  .person-best { font-size:12.5px; color:var(--ink); margin-bottom:10px; line-height:1.5; }
+  .person-link { font-family:'DM Mono',monospace; font-size:10px; color:var(--accent2); text-decoration:none; }
+  .person-link:hover { text-decoration:underline; }
+
+  /* SKILL CARDS */
+  .skill-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px; }
+  .skill-item { background:var(--white); border:1px solid var(--rule); border-left:4px solid var(--purple); padding:14px 18px; border-radius:0 4px 4px 0; }
+  .skill-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--purple); margin-bottom:4px; }
+  .skill-name { font-family:'Fraunces',serif; font-size:14px; font-weight:700; margin-bottom:4px; }
+  .skill-desc { font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:8px; }
+  .skill-link { font-family:'DM Mono',monospace; font-size:10px; color:var(--accent2); text-decoration:none; }
+
+  /* ALLA'S LIST — special treatment */
+  .alla-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:8px; }
+  .alla-item { background:var(--paper2); border:1px solid var(--rule); padding:14px 16px; border-radius:4px; }
+  .alla-cat { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+  .alla-name { font-weight:600; font-size:13.5px; margin-bottom:3px; }
+  .alla-desc { font-size:12px; color:var(--muted); margin-bottom:7px; line-height:1.4; }
+  .alla-link { font-family:'DM Mono',monospace; font-size:10px; color:var(--accent2); text-decoration:none; word-break:break-all; }
+
+  /* READING LIST */
+  .reading-list { margin-top:8px; }
+  .reading-item { background:var(--white); border:1px solid var(--rule); padding:14px 20px; margin-bottom:10px; border-radius:4px; display:grid; grid-template-columns:1fr auto; gap:16px; align-items:start; }
+  .reading-title { font-weight:600; font-size:14px; margin-bottom:3px; }
+  .reading-desc { font-size:12.5px; color:var(--muted); line-height:1.5; }
+  .reading-source { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); text-align:right; white-space:nowrap; }
+
+  /* DIVIDER */
+  hr { border:none; border-top:1px solid var(--rule); margin:32px 0; }
+
+  /* FOOTER */
+  .footer { background:var(--ink); color:rgba(250,247,242,0.4); padding:18px 64px; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.5px; display:flex; justify-content:space-between; gap:40px; line-height:1.7; margin-top:64px; }
+
+  /* INTRO NOTE */
+  .intro-note { background:var(--white); border-left:4px solid var(--accent3); padding:16px 20px; margin:24px 0 0; font-size:13.5px; line-height:1.7; border-radius:0 4px 4px 0; }
+
+  p { margin-bottom:10px; }
+
+  @media(max-width:860px){
+    .masthead,.body,.footer,.note-band,.nav { padding-left:24px; padding-right:24px; }
+    .cards,.cards.three,.person-cards,.alla-grid,.skill-list { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="eyebrow">AI in TA &amp; HR Training Programme · Participant Resource Pack</div>
+  <h1>Your AI Toolkit:<br>Tools, People, Skills &amp; Reading</h1>
+  <div class="masthead-sub">Everything you need to keep learning, experimenting, and staying current — curated after 8 sessions together. Updated June 2026.</div>
+</div>
+
+<div class="note-band">
+  Every tool marked <strong>Free</strong> works without a credit card. <strong>Freemium</strong> means core features are free with optional paid upgrades. <strong>Free Trial</strong> gives you full access for a limited period. Each entry opens with what it's <em>best for</em> — start there.
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#tools-sourcing">Sourcing</a>
+  <a href="#tools-screening">Screening &amp; CVs</a>
+  <a href="#tools-writing">Writing &amp; JDs</a>
+  <a href="#tools-interview">Interview Intelligence</a>
+  <a href="#tools-automation">Automation</a>
+  <a href="#tools-general">General AI Assistants</a>
+  <a href="#tools-research">Research &amp; Summarising</a>
+  <a href="#tools-productivity">Productivity &amp; Presentations</a>
+  <a href="#people">People to Follow</a>
+  <a href="#skills">Claude Skills &amp; Plugins</a>
+  <a href="#alla">Bonus</a>
+</nav>
+
+<div class="body">
+
+<!-- ═══════ SECTION 1: SOURCING ═══════ -->
+<div class="section" id="tools-sourcing">
+  <div class="section-header">
+    <div class="section-tag">01</div>
+    <div class="section-title">Sourcing &amp; Talent Intelligence</div>
+    <div class="section-count">6 tools</div>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-best">Best for · Finding passive candidates fast</div>
+      <div class="card-name">Juicebox (PeopleGPT)</div>
+      <div class="card-desc">Natural language search across 800M+ profiles. Describe who you're looking for in plain English — no Boolean required. Strong on sourcing, outreach drafting, and pipeline management.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span><span class="badge badge-trial">Free Trial</span></div>
+      <a class="card-link" href="https://juicebox.ai/?via=78f9b0" target="_blank">juicebox.ai</a>
+    </div>
+
+    <div class="card red">
+      <div class="card-best">Best for · Sourcing + ATS-integrated intelligence</div>
+      <div class="card-name">Metaview Sourcing</div>
+      <div class="card-desc">AI sourcing directly in your ATS or on the web. Also excellent for interview notes and summaries (see Interview section). One of the most integrated tools in the recruiter stack.</div>
+      <div class="card-meta"><span class="badge badge-trial">Free Trial</span></div>
+      <a class="card-link" href="https://mtvw.ai/r/H71M6" target="_blank">metaview.ai</a>
+    </div>
+
+    <div class="card green">
+      <div class="card-best">Best for · Diversity sourcing and skills-based search</div>
+      <div class="card-name">SeekOut</div>
+      <div class="card-desc">Specialises in finding underrepresented talent. Excellent skills-based filters and talent intelligence dashboards. Market intelligence features useful for workforce planning.</div>
+      <div class="card-meta"><span class="badge badge-trial">Free Trial</span></div>
+      <a class="card-link" href="https://seekout.com" target="_blank">seekout.com</a>
+    </div>
+
+    <div class="card gold">
+      <div class="card-best">Best for · Boolean search automation</div>
+      <div class="card-name">Findem</div>
+      <div class="card-desc">AI sourcing using "attribute-based" search — find candidates by characteristics rather than keywords. Strong for technical and specialist roles. Good analytics layer on top of sourcing results.</div>
+      <div class="card-meta"><span class="badge badge-trial">Free Trial</span></div>
+      <a class="card-link" href="https://findem.ai" target="_blank">findem.ai</a>
+    </div>
+
+    <div class="card">
+      <div class="card-best">Best for · Free sourcing tools for recruiters</div>
+      <div class="card-name">Free Sourcing Tools (Guillaume Alexandre)</div>
+      <div class="card-desc">Curated collection of free tools specifically for sourcers — Boolean generators, X-ray search builders, email finders, and more. Updated regularly by a fellow trainer.</div>
+      <div class="card-meta"><span class="badge badge-free">Free</span></div>
+      <a class="card-link" href="https://www.freesourcingtools.com/" target="_blank">freesourcingtools.com</a>
+    </div>
+
+    <div class="card ink">
+      <div class="card-best">Best for · Sourcing automation and outreach</div>
+      <div class="card-name">Covey</div>
+      <div class="card-desc">Automates sourcing workflows and personalised outreach. Connects to LinkedIn and other channels. Good for teams running high-volume outreach at scale.</div>
+      <div class="card-meta"><span class="badge badge-trial">Free Trial</span></div>
+      <a class="card-link" href="https://getcovey.com/" target="_blank">getcovey.com</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ SECTION 2: SCREENING ═══════ -->
+<div class="section" id="tools-screening">
+  <div class="section-header">
+    <div class="section-tag">02</div>
+    <div class="section-title">CV Screening &amp; Candidate Assessment</div>
+    <div class="section-count">4 tools</div>
+  </div>
+  <div class="cards">
+
+    <div class="card red">
+      <div class="card-best">Best for · Resume parsing and skills-based ranking</div>
+      <div class="card-name">Skima AI</div>
+      <div class="card-desc">AI screening that matches CVs to JDs using skills and experience signals. Works as standalone or integrates with your ATS. Good for high-volume screening without full ATS replacement.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://skima.ai" target="_blank">skima.ai</a>
+    </div>
+
+    <div class="card">
+      <div class="card-best">Best for · CV screening at scale with free access</div>
+      <div class="card-name">Unnanu Hire</div>
+      <div class="card-desc">Free AI-powered platform for parsing and ranking resumes against job descriptions. Uses NLP to evaluate fit. Particularly useful for growing teams managing high application volumes without a big budget.</div>
+      <div class="card-meta"><span class="badge badge-free">Free</span></div>
+      <a class="card-link" href="https://unnanu.com" target="_blank">unnanu.com</a>
+    </div>
+
+    <div class="card green">
+      <div class="card-best">Best for · Structured skills assessments</div>
+      <div class="card-name">Canditech</div>
+      <div class="card-desc">AI-powered work-sample assessments — real tasks rather than personality tests. Candidates are assessed on actual job-relevant skills. Strong bias-reduction by focusing on performance, not proxies.</div>
+      <div class="card-meta"><span class="badge badge-trial">Free Trial</span></div>
+      <a class="card-link" href="https://canditech.com" target="_blank">canditech.com</a>
+    </div>
+
+    <div class="card gold">
+      <div class="card-best">Best for · AI screening + ATS in one affordable platform</div>
+      <div class="card-name">Manatal</div>
+      <div class="card-desc">Most affordable ATS with built-in AI candidate scoring. From $15/user/month. Good for teams that want AI recommendations without enterprise pricing. Free 14-day trial, no credit card.</div>
+      <div class="card-meta"><span class="badge badge-trial">Free Trial</span><span class="badge badge-paid">From $15/mo</span></div>
+      <a class="card-link" href="https://manatal.com" target="_blank">manatal.com</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ SECTION 3: WRITING ═══════ -->
+<div class="section" id="tools-writing">
+  <div class="section-header">
+    <div class="section-tag">03</div>
+    <div class="section-title">Writing — JDs, Outreach &amp; Bias Detection</div>
+    <div class="section-count">5 tools</div>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-best">Best for · JD and interview kit in one workflow</div>
+      <div class="card-name">Hireguide</div>
+      <div class="card-desc">Generates the JD and structured interview kit simultaneously — so your questions actually align with what you said the role requires. Free starter tier. Best for teams building hiring rubrics from scratch.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://hireguide.com" target="_blank">hireguide.com</a>
+    </div>
+
+    <div class="card red">
+      <div class="card-best">Best for · Bias detection in JD language</div>
+      <div class="card-name">Textio</div>
+      <div class="card-desc">The gold standard for bias and inclusion analysis in job descriptions. Flags gendered, exclusionary, and jargon-heavy language in real time. Used by many large enterprises. Free for individual use.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://textio.com" target="_blank">textio.com</a>
+    </div>
+
+    <div class="card green">
+      <div class="card-best">Best for · Free JD generation from intake call</div>
+      <div class="card-name">Metaview JD Generator</div>
+      <div class="card-desc">Generates a JD from the intake call recording — not from a generic prompt. The result reflects what was actually discussed, not boilerplate. Free to try as part of the Metaview platform.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://www.metaview.ai" target="_blank">metaview.ai</a>
+    </div>
+
+    <div class="card gold">
+      <div class="card-best">Best for · Quick free JD drafts</div>
+      <div class="card-name">Workable JD Generator</div>
+      <div class="card-desc">Free standalone JD generator — paste in the role title and get a solid first draft in seconds. No login required for basic use. Good for fast first drafts you then edit for specificity.</div>
+      <div class="card-meta"><span class="badge badge-free">Free</span></div>
+      <a class="card-link" href="https://www.workable.com/job-description-generator" target="_blank">workable.com/jd-generator</a>
+    </div>
+
+    <div class="card purple">
+      <div class="card-best">Best for · Prompt library for all HR writing</div>
+      <div class="card-name">PromptPal</div>
+      <div class="card-desc">A curated library of prompts for professional use — including HR, recruiting, outreach, and performance management. Use as a starting point or browse for ideas. Free access to core library.</div>
+      <div class="card-meta"><span class="badge badge-free">Free</span></div>
+      <a class="card-link" href="https://www.promptpal.net/" target="_blank">promptpal.net</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ SECTION 4: INTERVIEW ═══════ -->
+<div class="section" id="tools-interview">
+  <div class="section-header">
+    <div class="section-tag">04</div>
+    <div class="section-title">Interview Intelligence &amp; Note-Taking</div>
+    <div class="section-count">4 tools</div>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-best">Best for · AI interview notes integrated with ATS</div>
+      <div class="card-name">Metaview</div>
+      <div class="card-desc">Records, transcribes, and summarises interviews — with structured output linked to your hiring criteria. Integrates with Greenhouse, Lever, Ashby and others. One of the most mature tools in this category.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://www.metaview.ai/r/a_pavlova" target="_blank">metaview.ai</a>
+    </div>
+
+    <div class="card red">
+      <div class="card-best">Best for · Free AI note-taking for any meeting</div>
+      <div class="card-name">Otter.ai</div>
+      <div class="card-desc">Records and transcribes meetings with speaker identification. Free tier includes 300 minutes per month — enough for testing across a full hiring cycle. Good for team debriefs and hiring panel notes.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://otter.ai" target="_blank">otter.ai</a>
+    </div>
+
+    <div class="card green">
+      <div class="card-best">Best for · Structured interview question generation</div>
+      <div class="card-name">Hiring Studio (by Metaview)</div>
+      <div class="card-desc">Generates a tailored JD and structured interview guide together. Free to use. Particularly useful for roles you haven't hired for before — gets you a structured rubric in minutes.</div>
+      <div class="card-meta"><span class="badge badge-free">Free</span></div>
+      <a class="card-link" href="https://www.metaview.ai/hiring-studio" target="_blank">metaview.ai/hiring-studio</a>
+    </div>
+
+    <div class="card gold">
+      <div class="card-best">Best for · Interview notes anywhere, any platform</div>
+      <div class="card-name">Fathom</div>
+      <div class="card-desc">Free AI meeting recorder for Zoom, Google Meet, Teams. Summarises calls with action items and highlights. Popular with recruiters as a lightweight, free Otter.ai alternative. Unlimited free tier.</div>
+      <div class="card-meta"><span class="badge badge-free">Free</span></div>
+      <a class="card-link" href="https://fathom.video" target="_blank">fathom.video</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ SECTION 5: AUTOMATION ═══════ -->
+<div class="section" id="tools-automation">
+  <div class="section-header">
+    <div class="section-tag">05</div>
+    <div class="section-title">Automation &amp; Workflow</div>
+    <div class="section-count">4 tools</div>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-best">Best for · No-code workflow automation</div>
+      <div class="card-name">n8n</div>
+      <div class="card-desc">Open-source workflow automation — connect your ATS, email, Slack, Google Sheets and more. Steeper learning curve than Zapier but far more powerful and free to self-host. Strong AI agent capabilities.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://n8n.io" target="_blank">n8n.io</a>
+    </div>
+
+    <div class="card red">
+      <div class="card-best">Best for · Quick integrations between tools</div>
+      <div class="card-name">Zapier</div>
+      <div class="card-desc">The easiest way to connect recruiting tools without code. Triggers (a new application in ATS) → actions (send Slack message, update spreadsheet, send email). Free tier covers most basic HR automation needs.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://zapier.com" target="_blank">zapier.com</a>
+    </div>
+
+    <div class="card green">
+      <div class="card-best">Best for · EU-compliant AI platform for teams</div>
+      <div class="card-name">Langdock</div>
+      <div class="card-desc">All-in-one AI platform specifically designed for European compliance requirements. Good for teams that need a central, governed AI workspace with GDPR compliance built in. Free team trial available.</div>
+      <div class="card-meta"><span class="badge badge-trial">Free Trial</span></div>
+      <a class="card-link" href="https://www.langdock.com/" target="_blank">langdock.com</a>
+    </div>
+
+    <div class="card gold">
+      <div class="card-best">Best for · AI voice agents and chatbot recruitment</div>
+      <div class="card-name">ElevenLabs</div>
+      <div class="card-desc">Text-to-voice and conversational AI agents. Being tested in candidate screening and FAQ handling. Free tier available for experimentation. Good for building a proof-of-concept AI recruiter assistant.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://elevenlabs.io" target="_blank">elevenlabs.io</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ SECTION 6: GENERAL AI ═══════ -->
+<div class="section" id="tools-general">
+  <div class="section-header">
+    <div class="section-tag">06</div>
+    <div class="section-title">General AI Assistants — The Foundation</div>
+    <div class="section-count">4 tools</div>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-best">Best for · Projects, skills, and structured HR workflows</div>
+      <div class="card-name">Claude (Anthropic)</div>
+      <div class="card-desc">The AI you've used throughout this programme. Strong on nuanced writing, structured reasoning, and maintaining context across long workflows. Projects and Skills features make it ideal for building repeatable recruiting tools. Free tier available; Pro and Team plans unlock full capabilities.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://claude.ai" target="_blank">claude.ai</a>
+    </div>
+
+    <div class="card red">
+      <div class="card-best">Best for · Versatile writing, research and brainstorming</div>
+      <div class="card-name">ChatGPT (OpenAI)</div>
+      <div class="card-desc">The most widely used AI assistant. GPT-4o is free and capable. Custom GPTs (the ones you built in L5) live here. Strong ecosystem of plugins and integrations. Good for outreach drafting, JD writing, and research.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://chatgpt.com" target="_blank">chatgpt.com</a>
+    </div>
+
+    <div class="card green">
+      <div class="card-best">Best for · Research and real-time web information</div>
+      <div class="card-name">Perplexity AI</div>
+      <div class="card-desc">AI search engine that answers with cited sources. Excellent for talent market research, salary benchmarking, company intelligence, and staying current on recruitment trends. Free tier is very usable.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://perplexity.ai" target="_blank">perplexity.ai</a>
+    </div>
+
+    <div class="card gold">
+      <div class="card-best">Best for · Open-source AI agents and automation</div>
+      <div class="card-name">Mistral</div>
+      <div class="card-desc">European open-source AI — strong for teams wanting transparency and control over their models. Free API tier for experimentation. Useful for building custom internal tools and automation workflows.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://mistral.ai/" target="_blank">mistral.ai</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ SECTION 7: RESEARCH ═══════ -->
+<div class="section" id="tools-research">
+  <div class="section-header">
+    <div class="section-tag">07</div>
+    <div class="section-title">Research, Summarising &amp; Market Intelligence</div>
+    <div class="section-count">3 tools</div>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-best">Best for · Deep research on any document or topic</div>
+      <div class="card-name">NotebookLM (Google)</div>
+      <div class="card-desc">Upload PDFs, reports, and articles — NotebookLM creates a personalised research assistant on top of them. Excellent for digesting talent market reports, AIHR materials, and research papers. Generates audio summaries too. Completely free.</div>
+      <div class="card-meta"><span class="badge badge-free">Free</span></div>
+      <a class="card-link" href="https://notebooklm.google/" target="_blank">notebooklm.google</a>
+    </div>
+
+    <div class="card red">
+      <div class="card-best">Best for · News and trends without the noise</div>
+      <div class="card-name">News Minimalist</div>
+      <div class="card-desc">AI-filtered news feed — only the most significant stories, no clickbait. Good for staying current on AI regulation, labour market trends, and HR tech news without spending an hour on headlines. Free.</div>
+      <div class="card-meta"><span class="badge badge-free">Free</span></div>
+      <a class="card-link" href="https://www.newsminimalist.com/" target="_blank">newsminimalist.com</a>
+    </div>
+
+    <div class="card green">
+      <div class="card-best">Best for · AI-assisted web browsing and research</div>
+      <div class="card-name">Comet Browser (Perplexity)</div>
+      <div class="card-desc">Perplexity's AI-native browser — has an AI assistant available at every page you visit. Excellent for recruiter research workflows: company pages, LinkedIn, competitor analysis. Early access available.</div>
+      <div class="card-meta"><span class="badge badge-trial">Early Access</span></div>
+      <a class="card-link" href="https://pplx.ai/peopledriv92204" target="_blank">pplx.ai (referral)</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ SECTION 8: PRODUCTIVITY ═══════ -->
+<div class="section" id="tools-productivity">
+  <div class="section-header">
+    <div class="section-tag">08</div>
+    <div class="section-title">Productivity, Presentations &amp; Visuals</div>
+    <div class="section-count">5 tools</div>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-best">Best for · AI-generated slide decks in seconds</div>
+      <div class="card-name">Gamma.app</div>
+      <div class="card-desc">Generates fully-designed presentations from a prompt or outline. Great for hiring proposals, HR reports, and internal training decks. Free tier included; substantial free allowance for regular use.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://gamma.app/signup?r=huodtqa4mk1cuu7" target="_blank">gamma.app</a>
+    </div>
+
+    <div class="card red">
+      <div class="card-best">Best for · Data visualisation and infographics</div>
+      <div class="card-name">Napkin.ai</div>
+      <div class="card-desc">Turns text into visual diagrams, frameworks, and infographics automatically. Ideal for communicating hiring metrics, process flows, and HR frameworks to stakeholders. Free to use.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://napkin.ai" target="_blank">napkin.ai</a>
+    </div>
+
+    <div class="card green">
+      <div class="card-best">Best for · Building web tools and apps without code</div>
+      <div class="card-name">Lovable</div>
+      <div class="card-desc">Builds functional web applications from a text description. Used by recruiters to create custom candidate intake forms, internal dashboards, and assessment tools. Good for experimenting without an engineering team.</div>
+      <div class="card-meta"><span class="badge badge-freemium">Freemium</span></div>
+      <a class="card-link" href="https://lovable.dev/" target="_blank">lovable.dev</a>
+    </div>
+
+    <div class="card gold">
+      <div class="card-best">Best for · Realistic AI avatars for EVP videos</div>
+      <div class="card-name">HeyGen</div>
+      <div class="card-desc">Creates professional videos with AI avatars — used for employer branding, job ad videos, and onboarding content. Free trial with limited credits; excellent quality for short-form content.</div>
+      <div class="card-meta"><span class="badge badge-trial">Free Trial</span></div>
+      <a class="card-link" href="https://app.heygen.com/login?cid=d1b78978" target="_blank">heygen.com</a>
+    </div>
+
+    <div class="card purple">
+      <div class="card-best">Best for · Prompting resources from OpenAI</div>
+      <div class="card-name">OpenAI Prompt Engineering Guide</div>
+      <div class="card-desc">Official guidance on writing effective prompts — applicable to Claude and ChatGPT alike. Covers chain-of-thought, few-shot examples, and output formatting. Essential reading for anyone building prompt templates.</div>
+      <div class="card-meta"><span class="badge badge-free">Free</span></div>
+      <a class="card-link" href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank">platform.openai.com/docs</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ PEOPLE TO FOLLOW ═══════ -->
+<div class="section" id="people">
+  <div class="section-header">
+    <div class="section-tag">09</div>
+    <div class="section-title">People to Follow on LinkedIn</div>
+    <div class="section-count">12 voices</div>
+  </div>
+
+  <div class="intro-note">
+    These are people who consistently post original thinking — not reposts, not hype. Each entry says what they're actually best for, so you can choose who matches your focus.
+  </div>
+
+  <div class="person-cards" style="margin-top:16px;">
+
+    <div class="person-card">
+      <div class="person-tag">Recruitment · AI · Newsletter</div>
+      <div class="person-name">Hung Lee</div>
+      <div class="person-role">Curator, Recruiting Brainfood · London</div>
+      <div class="person-best"><strong>Best for:</strong> The most important weekly read in recruitment. Hung curates what actually matters — AI in hiring, market trends, candidate experience, TA strategy. 20+ years in recruiting. No fluff.</div>
+      <a class="person-link" href="https://uk.linkedin.com/in/hunglee" target="_blank">linkedin.com/in/hunglee</a><br>
+      <a class="person-link" href="https://recruitingbrainfood.substack.com" target="_blank">Newsletter: recruitingbrainfood.com</a>
+    </div>
+
+    <div class="person-card">
+      <div class="person-tag">HR Tech · Analyst · Research</div>
+      <div class="person-name">Josh Bersin</div>
+      <div class="person-role">Global HR Industry Analyst · Josh Bersin Company</div>
+      <div class="person-best"><strong>Best for:</strong> Strategic perspective on HR technology, AI adoption, and the future of work. Ranked #1 HR influencer multiple times. If you want to understand where the market is going, not just what's happening now.</div>
+      <a class="person-link" href="https://www.linkedin.com/in/joshbersin" target="_blank">linkedin.com/in/joshbersin</a>
+    </div>
+
+    <div class="person-card">
+      <div class="person-tag">Sourcing · AI Tools · Community</div>
+      <div class="person-name">Stacy Donovan Zapar</div>
+      <div class="person-role">Founder, The Talent Agency · Most-connected recruiter on LinkedIn</div>
+      <div class="person-best"><strong>Best for:</strong> Practical sourcing strategies, social recruiting, and efficiency techniques. 20+ years. Has worked with Amazon, Netflix, Zappos. No theory — what actually works.</div>
+      <a class="person-link" href="https://www.linkedin.com/in/stacyzapar" target="_blank">linkedin.com/in/stacyzapar</a>
+    </div>
+
+    <div class="person-card">
+      <div class="person-tag">HR Tech · AI · Workforce</div>
+      <div class="person-name">Meghan M. Biro</div>
+      <div class="person-role">Founder &amp; CEO, TalentCulture · HR Tech Analyst</div>
+      <div class="person-best"><strong>Best for:</strong> HR technology strategy, AI in talent management, and workplace trends. Collaborated with Microsoft, IBM, Google. Bridges vendor landscape with practitioner reality.</div>
+      <a class="person-link" href="https://www.linkedin.com/in/meghanmbiro" target="_blank">linkedin.com/in/meghanmbiro</a>
+    </div>
+
+    <div class="person-card">
+      <div class="person-tag">TA Strategy · Employer Brand · AI</div>
+      <div class="person-name">Maren Hogan</div>
+      <div class="person-role">Founder, Red Branch Media · TA &amp; HR Marketing</div>
+      <div class="person-best"><strong>Best for:</strong> Intersection of employer branding, AI, and talent marketing. 15+ years. Good on the strategic framing of AI as a brand and candidate experience question, not just a tech question.</div>
+      <a class="person-link" href="https://www.linkedin.com/in/marenhogan" target="_blank">linkedin.com/in/marenhogan</a>
+    </div>
+
+    <div class="person-card">
+      <div class="person-tag">Recruitment Marketing · AI</div>
+      <div class="person-name">Matt Charney</div>
+      <div class="person-role">Former Editor-in-Chief, Recruiter.com · TA Strategist</div>
+      <div class="person-best"><strong>Best for:</strong> Recruitment marketing, brand strategy meets talent acquisition, and sharp commentary on AI hype vs. reality. Known for no-nonsense analysis and strong editorial voice.</div>
+      <a class="person-link" href="https://www.linkedin.com/in/mattcharney" target="_blank">linkedin.com/in/mattcharney</a>
+    </div>
+
+    <div class="person-card">
+      <div class="person-tag">Hiring Strategy · Employer Brand</div>
+      <div class="person-name">Tim Sackett</div>
+      <div class="person-role">Author "The Talent Fix" · Top 10 Global HR Influencer</div>
+      <div class="person-best"><strong>Best for:</strong> Practical hiring strategies, employer branding, and talent tech with a sense of humour. Consistent, grounded perspective — translates complex challenges into usable steps.</div>
+      <a class="person-link" href="https://www.linkedin.com/in/timsackett" target="_blank">linkedin.com/in/timsackett</a>
+    </div>
+
+    <div class="person-card">
+      <div class="person-tag">TA · AI · Candidate Experience</div>
+      <div class="person-name">Kevin W. Grossman</div>
+      <div class="person-role">President, Talent Board · Candidate Experience Awards</div>
+      <div class="person-best"><strong>Best for:</strong> Candidate experience — the most under-discussed dimension of AI in hiring. Runs the global Candidate Experience Awards. Constantly bridges AI efficiency with human dignity in the process.</div>
+      <a class="person-link" href="https://www.linkedin.com/in/kwgrossman" target="_blank">linkedin.com/in/kwgrossman</a>
+    </div>
+
+    <div class="person-card">
+      <div class="person-tag">DEI · TA · HR Tech</div>
+      <div class="person-name">Jackye Clayton</div>
+      <div class="person-role">VP Talent Acquisition &amp; DEIB, Textio</div>
+      <div class="person-best"><strong>Best for:</strong> Intersection of AI, hiring, and diversity. Works daily on the bias-in-language problem at Textio. One of the most credible voices on AI fairness from inside the industry.</div>
+      <a class="person-link" href="https://www.linkedin.com/in/jackyeclayton" target="_blank">linkedin.com/in/jackyeclayton</a>
+    </div>
+
+    <div class="person-card">
+      <div class="person-tag">Sourcing · Boolean · AI</div>
+      <div class="person-name">Glen Cathey</div>
+      <div class="person-role">Boolean Black Belt · SVP Talent Strategy, Randstad</div>
+      <div class="person-best"><strong>Best for:</strong> Advanced sourcing, Boolean search, and AI in candidate discovery. One of the most respected technical sourcing experts in the world. Consistent, high-value LinkedIn posts.</div>
+      <a class="person-link" href="https://www.linkedin.com/in/glencathey" target="_blank">linkedin.com/in/glencathey</a>
+    </div>
+
+    <div class="person-card">
+      <div class="person-tag">AI · HR · Open Source</div>
+      <div class="person-name">Ethan Mollick</div>
+      <div class="person-role">Professor, Wharton · Author "Co-Intelligence"</div>
+      <div class="person-best"><strong>Best for:</strong> Evidence-based AI experimentation — what AI actually does to knowledge work, tested in real conditions. His data on AI adoption and "shadow AI" usage is essential context for HR leaders thinking about AI governance.</div>
+      <a class="person-link" href="https://www.linkedin.com/in/emollick" target="_blank">linkedin.com/in/emollick</a>
+    </div>
+
+    <div class="person-card">
+      <div class="person-tag">Sourcing · AI Tools · Training</div>
+      <div class="person-name">Alla Pavlova</div>
+      <div class="person-role">AI Recruitment Trainer · Sourcing Specialist</div>
+      <div class="person-best"><strong>Best for:</strong> Practical AI tools for recruiters, tested and curated. Runs training sessions on AI in TA. The person behind the tools list you're holding right now.</div>
+      <a class="person-link" href="https://www.linkedin.com/in/allapavlova/" target="_blank">linkedin.com/in/allapavlova</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ CLAUDE SKILLS ═══════ -->
+<div class="section" id="skills">
+  <div class="section-header">
+    <div class="section-tag">10</div>
+    <div class="section-title">Claude Skills &amp; Plugins — Extend What Claude Can Do</div>
+  </div>
+
+  <div class="intro-note">
+    Claude Skills are folders of instructions and resources that Claude loads to enhance its performance on specific tasks. Some are built by Anthropic; others are available from the community or created by your organisation. They work in Claude Pro, Max, Team, and Enterprise plans with Code Execution enabled — and in Claude Code.
+  </div>
+
+  <div class="skill-list" style="margin-top:16px;">
+
+    <div class="skill-item">
+      <div class="skill-label">Built-in · Anthropic</div>
+      <div class="skill-name">Document Creation Skills</div>
+      <div class="skill-desc">Pre-built skills for creating Word documents, Excel spreadsheets, PowerPoint presentations, and PDFs — with consistent formatting and professional output. Available in Claude Pro+ with code execution enabled.</div>
+      <a class="skill-link" href="https://claude.ai" target="_blank">Access via claude.ai → Settings → Code Execution</a>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-label">Built-in · Anthropic</div>
+      <div class="skill-name">Claude Code — Slash Command Skills</div>
+      <div class="skill-desc">In Claude Code, install custom skills using /skill install [url]. Skills can automate JD review, CV formatting checks, and structured data extraction. The JD Reviewer skill covered in L7 is an example.</div>
+      <a class="skill-link" href="https://anthropic.com/news/claude-code-plugins" target="_blank">anthropic.com/news/claude-code-plugins</a>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-label">Platform · Recruitment</div>
+      <div class="skill-name">Nova Recruiting Plugin (becomeanairecruiter)</div>
+      <div class="skill-desc">The JD Reviewer skill covered in L7. Install jd-reviewer-skill.md as a personal skill in Claude Code. Access via slash command in any workspace. Free 1-month access with Nova coupon.</div>
+      <a class="skill-link" href="https://becomeanairecruiter.novatalent.com" target="_blank">becomeanairecruiter.novatalent.com</a>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-label">MCP · Integrations</div>
+      <div class="skill-name">Claude MCP Connectors</div>
+      <div class="skill-desc">Model Context Protocol integrations connect Claude directly to your tools — Google Drive, Notion, Slack, Gmail, and more. Available in Claude settings. Lets Claude read and act on your actual work files.</div>
+      <a class="skill-link" href="https://docs.anthropic.com/en/docs/agents-and-tools/mcp" target="_blank">docs.anthropic.com/mcp</a>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-label">Learning · Anthropic</div>
+      <div class="skill-name">Anthropic Academy (Claude for Work)</div>
+      <div class="skill-desc">Official courses and guides on using Claude in professional workflows. Includes practical use cases, prompt engineering guidance, and certificates on completion. Free to access.</div>
+      <a class="skill-link" href="https://www.anthropic.com/learn/claude-for-work" target="_blank">anthropic.com/learn/claude-for-work</a>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-label">Community · Prompts</div>
+      <div class="skill-name">PromptHub — Prompt Library</div>
+      <div class="skill-desc">Community-built library of tested prompts. Search by use case — recruiting, HR, outreach, assessment — and find prompts others have validated. Good starting point for building your own prompt templates.</div>
+      <a class="skill-link" href="https://www.prompthub.us/" target="_blank">prompthub.us</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ BONUS ═══════ -->
+<div class="section" id="alla">
+  <div class="section-header">
+    <div class="section-tag">Bonus</div>
+    <div class="section-title">Bonus — Extra Resources &amp; Curated Lists</div>
+  </div>
+
+  <div class="intro-note">
+    Tools, lists, and resources curated by practitioners who actually use them daily. The curated lists are especially useful — they save you the work of evaluating dozens of tools yourself.
+  </div>
+
+  <div class="alla-grid" style="margin-top:16px;">
+
+    <div class="alla-item">
+      <div class="alla-cat">ATS</div>
+      <div class="alla-name">Ashby</div>
+      <div class="alla-desc">All-in-one ATS with strong analytics. Modern, recruiter-friendly interface. Good for mid-market teams wanting more than Greenhouse lite.</div>
+      <a class="alla-link" href="https://www.ashbyhq.com/r?referralCode=lnkly" target="_blank">ashbyhq.com (referral)</a>
+    </div>
+
+    <div class="alla-item">
+      <div class="alla-cat">Prompting</div>
+      <div class="alla-name">PromptHub</div>
+      <div class="alla-desc">Library of tested prompts for professional use, including recruiting and HR. Good for building a prompt library for your team.</div>
+      <a class="alla-link" href="https://www.prompthub.us/" target="_blank">prompthub.us</a>
+    </div>
+
+    <div class="alla-item">
+      <div class="alla-cat">Learning</div>
+      <div class="alla-name">Jeff Su on YouTube</div>
+      <div class="alla-desc">Easy, practical tutorials on AI tools. Good for learning by watching — new tools explained quickly without jargon.</div>
+      <a class="alla-link" href="https://www.youtube.com/@JeffSu" target="_blank">youtube.com/@JeffSu</a>
+    </div>
+
+    <div class="alla-item">
+      <div class="alla-cat">Curated List</div>
+      <div class="alla-name">MatcHR AI Tool List</div>
+      <div class="alla-desc">Free and paid AI tools selected specifically for HR and TA. One of the most practically useful tool directories for this audience.</div>
+      <a class="alla-link" href="https://cloud-gateway-054.notion.site/0e5bf7854b2e486d84cff92c43e1f041?v=abaa92cf43454d48bcf950ac2f093cd0" target="_blank">Notion database</a>
+    </div>
+
+    <div class="alla-item">
+      <div class="alla-cat">Curated List</div>
+      <div class="alla-name">Vanessa Raath's Tried &amp; Tested List</div>
+      <div class="alla-desc">AI tools curated by a fellow trainer who actually tests them. Practitioner-filtered — not vendor marketing.</div>
+      <a class="alla-link" href="https://start.me/p/l6bkk7/vanessa-raath-s-tried-tested-ai-tools" target="_blank">start.me/p/l6bkk7</a>
+    </div>
+
+    <div class="alla-item">
+      <div class="alla-cat">Curated List</div>
+      <div class="alla-name">Erin's Talent Intelligence Starter Kit</div>
+      <div class="alla-desc">Tools and frameworks focused specifically on talent intelligence — competitive hiring data, market signals, workforce analytics.</div>
+      <a class="alla-link" href="https://start.me/p/5kO69n/the-talent-intelligence-starter-kit" target="_blank">start.me/p/5kO69n</a>
+    </div>
+
+    <div class="alla-item">
+      <div class="alla-cat">Tool Discovery</div>
+      <div class="alla-name">Tool Finder</div>
+      <div class="alla-desc">Search engine for AI tools — filter by use case, price, and category. Good for finding tools you didn't know existed.</div>
+      <a class="alla-link" href="https://toolfinder.co/" target="_blank">toolfinder.co</a>
+    </div>
+
+    <div class="alla-item">
+      <div class="alla-cat">Tool Discovery</div>
+      <div class="alla-name">Insidr AI Tools Directory</div>
+      <div class="alla-desc">Comprehensive directory of AI tools across all use cases. Filterable by category. Good for exploratory browsing.</div>
+      <a class="alla-link" href="https://www.insidr.ai/ai-tools/" target="_blank">insidr.ai/ai-tools</a>
+    </div>
+
+    <div class="alla-item">
+      <div class="alla-cat">Free Sourcing</div>
+      <div class="alla-name">Guillaume Alexandre's Free Tools</div>
+      <div class="alla-desc">Sourcing-specific free tools. Boolean generators, X-ray builders, name generators. Regularly updated. Essential bookmark for sourcers.</div>
+      <a class="alla-link" href="https://www.freesourcingtools.com/" target="_blank">freesourcingtools.com</a>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /body -->
+
+<div class="footer">
+  <div>AI in TA &amp; HR Training Programme · Participant Resource Pack · Compiled June 2026</div>
+  <div>Tools and people listed are independent recommendations. No sponsored content. All tools verified as having free or trial access at time of publication. Check current pricing before committing.</div>
+</div>
+
+</body>
+</html>
